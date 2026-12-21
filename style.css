@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff;
+}
+
+main {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+.stage {
+    position: relative;
+    width: min(100%, calc(100svh * 1.149));
+    aspect-ratio: 1270 / 1105;
+}
+
+.stage img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.button {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#secret1 {
+    left: 43.9%;
+    top: 33.8%;
+    width: 33.7%;
+    height: 31.9%;
+}
+
+#secret2 {
+    left: 14.6%;
+    top: 73.8%;
+    width: 11.4%;
+    height: 10.4%;
+}
+
+#secret3 {
+    left: 26.1%;
+    top: 62.3%;
+    width: 24.9%;
+    height: 23.9%;
+}
+
+#secret4 {
+    left: 6%;
+    top: 52.5%;
+    width: 20%;
+    height: 20.3%;
+}
+
+#secret5 {
+    left: 49.2%;
+    top: 8%;
+    width: 25%;
+    height: 24.2%;
+}
+
+.texture {
+    background: #000;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.texture .compare {
+    display: flex;
+    width: min(100vw, 177.7778svh);
+    aspect-ratio: calc(var(--wl) + var(--wr)) / var(--h);
+}
+
+.texture .compare img:first-child {
+    flex-grow: var(--wl);
+}
+
+.texture .compare img:last-child {
+    flex-grow: var(--wr);
+}
+
+.texture .compare img {
+    height: 100%;
+    min-width: 0;
+    flex-basis: 0;
+    object-fit: cover;
+    display: block;
+}
+
+
+.texture1 { --wl: 480; --wr: 480; --h: 540; }
+.texture2 { --wl: 470; --wr: 490; --h: 540; }
+.texture3 { --wl: 480; --wr: 480; --h: 540; }
+.texture4 { --wl: 493; --wr: 467; --h: 540; }
+.texture5 { --wl: 481; --wr: 479; --h: 540; }
+
+.back {
+    position: fixed;
+    top: 8px;
+    left: 28px;
+    z-index: 100;
+    width: clamp(36px, 4vw, 50px);
+    height: clamp(36px, 4vw, 50px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.494);
+    color: #000000;
+    font-size: clamp(25px, 3vw, 36px);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.back::before {
+    content: "<";
+}
+
+.back:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 600px) {
+    .back {
+        top: 10px;
+        left: 10px;
+    }
+}
